@@ -1,0 +1,17 @@
+name: ci
+on: [push]
+jobs:
+  test:
+    permissions: {contents: read, packages: write}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python prepare.py && python train.py && python -m pytest
+      - run: docker build -t ghcr.io/${GITHUB_REPOSITORY,,}:latest .
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push ghcr.io/${GITHUB_REPOSITORY,,}:latest
