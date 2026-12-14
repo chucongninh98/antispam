@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./artifacts:/app/artifacts","./data:/app/data"]
+  admin:
+    build: .
+    command: streamlit run admin.py --server.address=0.0.0.0
+    environment: {API: "http://api:8000"}
+    ports: ["8501:8501"]
+    depends_on: [api]

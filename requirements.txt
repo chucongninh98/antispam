@@ -1,0 +1,12 @@
+pandas
+scikit-learn
+joblib
+mlflow>=3
+fastapi
+uvicorn
+streamlit
+requests
+pytest
+httpx
+qdrant-client
+torch
